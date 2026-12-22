@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una última vez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="glow"></div>
+  <div id="grain"></div>
+  <div id="vignette"></div>
+  <div id="iris"></div>
+  <div id="thought"></div>
+  <div id="chapter"><div class="num"></div><div class="rule"></div><div class="title"></div></div>
+  <div id="hint"></div>
+  <div id="fade"></div>
+  <div class="bar top"></div>
+  <div class="bar bottom">
+    <div id="controls" class="ui">
+      <label>Velocidad <input id="b-wpm" type="range" min="80" max="360" step="10"> <b id="b-wpmv"></b> WPM</label>
+      <label><input id="b-auto" type="checkbox"> Avance automático</label>
+    </div>
+  </div>
+
+  <div id="menu" class="ui">
+    <h1 id="t-main"></h1>
+    <p id="t-sub"></p>
+    <nav>
+      <button data-act="start">Iniciar</button>
+      <button data-act="settings">Ajustes</button>
+      <button data-act="credits">Créditos</button>
+    </nav>
+  </div>
+
+  <div id="settings" class="panel ui">
+    <h2>Ajustes</h2>
+    <label>Velocidad de lectura <span><input id="s-wpm" type="range" min="80" max="360" step="10"> <b id="s-wpmv"></b> WPM</span></label>
+    <label>Avance automático del texto <input id="s-auto" type="checkbox"></label>
+    <label>Volumen <span><input id="s-vol" type="range" min="0" max="100" step="5"> <b id="s-volv"></b>%</span></label>
+    <label>Música <span><input id="s-music" type="range" min="0" max="100" step="5"> <b id="s-musicv"></b>%</span></label>
+    <label>Calidad gráfica
+      <select id="s-q"><option value="1">Alta (nítida)</option><option value=".75">Media</option><option value=".5">Baja (más rápida)</option><option value=".33">Retro (pixelado)</option></select>
+    </label>
+    <button data-act="back">Volver</button>
+  </div>
+
+  <div id="credits" class="panel ui">
+    <button class="credits-close" type="button" data-act="back" aria-label="Cerrar créditos">×</button>
+    <h2>Créditos</h2>
+    <div id="credits-list"></div>
+    <label class="credits-slider">
+      <span class="credits-path" aria-hidden="true"></span>
+      <input id="credits-scroll" type="range" min="0" max="1000" value="0" aria-label="Recorrer créditos">
+    </label>
+  </div>
+
+  <div id="end"><p id="end-text"></p><button id="again" class="ui">Volver a empezar</button></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
